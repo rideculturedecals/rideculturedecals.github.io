@@ -1,11 +1,14 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Anton", sans-serif;
-  --font-body: "Barlow", sans-serif;
-  --color-cream: #f1eee4;
-  --color-paper: #e8e4d6;
-  --color-ink: #191611;
+  --font-display: "Oswald", "Arial Narrow", sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* dark theme: cream/paper = backgrounds, ink = main text, panel = darker sections */
+  --color-cream: #0a0a0a;
+  --color-paper: #141414;
+  --color-ink: #f5f5f5;
+  --color-panel: #1b1b1b;
+  --color-light: #ffffff;
   --color-flame: #f04e12;
   --color-ember: #c93c08;
 }
@@ -14,6 +17,9 @@ body {
   font-family: var(--font-body);
   background: var(--color-cream);
   color: var(--color-ink);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 /* ---------- keyframes ---------- */
@@ -62,19 +68,19 @@ body {
 /* ---------- texture helpers ---------- */
 .bg-grid-faint {
   background-image:
-    linear-gradient(rgba(25, 22, 17, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(25, 22, 17, 0.06) 1px, transparent 1px);
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
   background-size: 44px 44px;
 }
 .hazard {
   background: repeating-linear-gradient(
     -45deg,
-    var(--color-ink) 0 14px,
+    #111111 0 14px,
     var(--color-flame) 14px 28px
   );
 }
 .text-outline {
-  -webkit-text-stroke: 2px rgba(25, 22, 17, 0.18);
+  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.16);
   color: transparent;
 }
 .text-outline-light {
@@ -108,5 +114,5 @@ body {
 
 ::selection {
   background: var(--color-flame);
-  color: var(--color-cream);
+  color: #ffffff;
 }
